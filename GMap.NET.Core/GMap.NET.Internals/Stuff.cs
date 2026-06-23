@@ -128,37 +128,38 @@ namespace GMap.NET.Internals
       {
           byte[] Results;
 
-          using (var HashProvider = new SHA1CryptoServiceProvider())
+          using (var HashProvider = new SHA256Managed())
           {
-              byte[] TDESKey = HashProvider.ComputeHash(Encoding.UTF8.GetBytes(Passphrase));
-              Array.Resize(ref TDESKey, 16);
+              byte[] AesKey = HashProvider.ComputeHash(Encoding.UTF8.GetBytes(Passphrase));
+              Array.Resize(ref AesKey, 32);
 
-              using (TripleDESCryptoServiceProvider TDESAlgorithm = new TripleDESCryptoServiceProvider())
+              using (var AesAlgorithm = new AesCryptoServiceProvider())
               {
-                  TDESAlgorithm.Key = TDESKey;
-                  TDESAlgorithm.Mode = CipherMode.ECB;
-                  TDESAlgorithm.Padding = PaddingMode.PKCS7;
+                  AesAlgorithm.Key = AesKey;
+                  AesAlgorithm.Mode = CipherMode.CBC;
+                  AesAlgorithm.Padding = PaddingMode.PKCS7;
+                  AesAlgorithm.GenerateIV();
 
                   byte[] DataToEncrypt = Encoding.UTF8.GetBytes(Message);
 
-                  // Step 5. Attempt to encrypt the string
                   try
                   {
-                      using (ICryptoTransform Encryptor = TDESAlgorithm.CreateEncryptor())
+                      using (ICryptoTransform Encryptor = AesAlgorithm.CreateEncryptor())
                       {
-                          Results = Encryptor.TransformFinalBlock(DataToEncrypt, 0, DataToEncrypt.Length);
+                          byte[] encrypted = Encryptor.TransformFinalBlock(DataToEncrypt, 0, DataToEncrypt.Length);
+                          Results = new byte[AesAlgorithm.IV.Length + encrypted.Length];
+                          Array.Copy(AesAlgorithm.IV, 0, Results, 0, AesAlgorithm.IV.Length);
+                          Array.Copy(encrypted, 0, Results, AesAlgorithm.IV.Length, encrypted.Length);
                       }
                   }
                   finally
                   {
-                      // Clear the TripleDes and Hashprovider services of any sensitive information
-                      TDESAlgorithm.Clear();
+                      AesAlgorithm.Clear();
                       HashProvider.Clear();
                   }
               }
           }
 
-          // Step 6. Return the encrypted string as a base64 encoded string
           return Convert.ToBase64String(Results);
       }
 
@@ -166,40 +167,40 @@ namespace GMap.NET.Internals
       {
           byte[] Results;
 
-          using (var HashProvider = new SHA1CryptoServiceProvider())
+          using (var HashProvider = new SHA256Managed())
           {
-              byte[] TDESKey = HashProvider.ComputeHash(Encoding.UTF8.GetBytes(Passphrase));
-              Array.Resize(ref TDESKey, 16);
+              byte[] AesKey = HashProvider.ComputeHash(Encoding.UTF8.GetBytes(Passphrase));
+              Array.Resize(ref AesKey, 32);
 
-              // Step 2. Create a new TripleDESCryptoServiceProvider object
-              using (TripleDESCryptoServiceProvider TDESAlgorithm = new TripleDESCryptoServiceProvider())
+              using (var AesAlgorithm = new AesCryptoServiceProvider())
               {
-                  // Step 3. Setup the decoder
-                  TDESAlgorithm.Key = TDESKey;
-                  TDESAlgorithm.Mode = CipherMode.ECB;
-                  TDESAlgorithm.Padding = PaddingMode.PKCS7;
+                  AesAlgorithm.Key = AesKey;
+                  AesAlgorithm.Mode = CipherMode.CBC;
+                  AesAlgorithm.Padding = PaddingMode.PKCS7;
 
-                  // Step 4. Convert the input string to a byte[]
-                  byte[] DataToDecrypt = Convert.FromBase64String(Message);
+                  byte[] FullData = Convert.FromBase64String(Message);
+                  byte[] iv = new byte[16];
+                  Array.Copy(FullData, 0, iv, 0, iv.Length);
+                  AesAlgorithm.IV = iv;
 
-                  // Step 5. Attempt to decrypt the string
+                  byte[] DataToDecrypt = new byte[FullData.Length - iv.Length];
+                  Array.Copy(FullData, iv.Length, DataToDecrypt, 0, DataToDecrypt.Length);
+
                   try
                   {
-                      using (ICryptoTransform Decryptor = TDESAlgorithm.CreateDecryptor())
+                      using (ICryptoTransform Decryptor = AesAlgorithm.CreateDecryptor())
                       {
                           Results = Decryptor.TransformFinalBlock(DataToDecrypt, 0, DataToDecrypt.Length);
                       }
                   }
                   finally
                   {
-                      // Clear the TripleDes and Hashprovider services of any sensitive information
-                      TDESAlgorithm.Clear();
+                      AesAlgorithm.Clear();
                       HashProvider.Clear();
                   }
               }
           }
 
-          // Step 6. Return the decrypted string in UTF8 format
           return Encoding.UTF8.GetString(Results, 0, Results.Length);
       }
 

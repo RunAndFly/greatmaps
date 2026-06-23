@@ -550,7 +550,7 @@ namespace GMap.NET.CacheProviders
                         cn2.Open();
                         if(cn2.State == System.Data.ConnectionState.Open)
                         {
-                           using(SQLiteCommand cmd = new SQLiteCommand(string.Format("ATTACH DATABASE \"{0}\" AS Source", sourceFile), cn2))
+                           using(SQLiteCommand cmd = new SQLiteCommand(string.Format("ATTACH DATABASE \"{0}\" AS Source", sourceFile.Replace("\"", "\"\"")), cn2))
                            {
                               cmd.ExecuteNonQuery();
                            }
@@ -646,7 +646,7 @@ namespace GMap.NET.CacheProviders
          foreach(var c in AttachedCaches)
          {
             finnalSqlSelect += string.Format("\nUNION SELECT Tile FROM db{0}.TilesData WHERE id = (SELECT id FROM db{0}.Tiles WHERE X={{0}} AND Y={{1}} AND Zoom={{2}} AND Type={{3}})", i);
-            attachSqlQuery += string.Format("\nATTACH '{0}' as db{1};", c, i);
+            attachSqlQuery += string.Format("\nATTACH '{0}' as db{1};", c.Replace("'", "''"), i);
             detachSqlQuery += string.Format("\nDETACH DATABASE db{0};", i);
 
             i++;
@@ -829,10 +829,12 @@ namespace GMap.NET.CacheProviders
                {
                   using(DbCommand com = cn.CreateCommand())
                   {
-                     com.CommandText = string.Format("DELETE FROM Tiles WHERE CacheTime is not NULL and CacheTime < datetime('{0}')", date.ToString("s"));
+                     com.CommandText = "DELETE FROM Tiles WHERE CacheTime is not NULL and CacheTime < datetime(@date)";
+                     com.Parameters.Add(new SQLiteParameter("@date", date.ToString("s")));
                      if(type.HasValue)
                      {
-                        com.CommandText += " and Type = " + type;
+                        com.CommandText += " and Type = @type";
+                        com.Parameters.Add(new SQLiteParameter("@type", (int)type.Value));
                      }
                      affectedRows = com.ExecuteNonQuery();
                   }

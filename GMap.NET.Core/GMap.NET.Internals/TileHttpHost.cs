@@ -41,7 +41,7 @@ namespace GMap.NET.Internals
             if (server == null)
             {
                 this.port = port;
-                server = new TcpListener(IPAddress.Any, port);
+                server = new TcpListener(IPAddress.Loopback, port);
             }
             else
             {
@@ -50,7 +50,7 @@ namespace GMap.NET.Internals
                     Stop();
                     this.port = port;
                     server = null;
-                    server = new TcpListener(IPAddress.Any, port);
+                    server = new TcpListener(IPAddress.Loopback, port);
                 }
                 else
                 {
@@ -120,10 +120,14 @@ namespace GMap.NET.Internals
                                 var ids = rq[1].Split(new char[]{'/'}, StringSplitOptions.RemoveEmptyEntries);
                                 if(ids.Length == 4)
                                 {
-                                    int dbId = int.Parse(ids[0]);
-                                    int zoom = int.Parse(ids[1]);
-                                    int x = int.Parse(ids[2]);
-                                    int y = int.Parse(ids[3]);
+                                    int dbId, zoom, x, y;
+                                    if(!int.TryParse(ids[0], out dbId) ||
+                                       !int.TryParse(ids[1], out zoom) ||
+                                       !int.TryParse(ids[2], out x) ||
+                                       !int.TryParse(ids[3], out y))
+                                    {
+                                        return;
+                                    }
 
                                     var pr = GMapProviders.TryGetProvider(dbId);
                                     if(pr != null)
