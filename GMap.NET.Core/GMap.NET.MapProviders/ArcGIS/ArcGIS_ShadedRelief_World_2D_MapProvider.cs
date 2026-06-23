@@ -39,22 +39,12 @@ namespace GMap.NET.MapProviders
          }
       }
 
-      public override PureImage GetTileImage(GPoint pos, int zoom)
+      // http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_ShadedRelief_World_2D/MapServer/tile/1/0/1.jpg
+      protected override string TileUrlFormat
       {
-         string url = MakeTileImageUrl(pos, zoom, LanguageStr);
-
-         return GetTileImageUsingHttp(url);
+         get { return "http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_ShadedRelief_World_2D/MapServer/tile/{0}/{1}/{2}"; }
       }
 
       #endregion
-
-      string MakeTileImageUrl(GPoint pos, int zoom, string language)
-      {
-         // http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_ShadedRelief_World_2D/MapServer/tile/1/0/1.jpg
-
-         return string.Format(UrlFormat, zoom, pos.Y, pos.X);
-      }
-
-      static readonly string UrlFormat = "http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_ShadedRelief_World_2D/MapServer/tile/{0}/{1}/{2}";
    }
 }

@@ -50,9 +50,15 @@ namespace GMap.NET.MapProviders
          }
       }
 
+      protected abstract string TileUrlFormat
+      {
+         get;
+      }
+
       public override PureImage GetTileImage(GPoint pos, int zoom)
       {
-         throw new NotImplementedException();
+         string url = string.Format(TileUrlFormat, GetServerNum(pos, 3) + 1, zoom, pos.X, pos.Y);
+         return GetTileImageUsingHttp(url);
       }
       #endregion
    }
@@ -93,23 +99,13 @@ namespace GMap.NET.MapProviders
          }
       }
 
-      public override PureImage GetTileImage(GPoint pos, int zoom)
+      // ['base-m','ophoto-m','turist-m','army2-m']
+      // http://m3.mapserver.mapy.cz/base-m/14-8802-5528
+      protected override string TileUrlFormat
       {
-         string url = MakeTileImageUrl(pos, zoom, LanguageStr);
-
-         return GetTileImageUsingHttp(url);
+         get { return "http://m{0}.mapserver.mapy.cz/base-m/{1}-{2}-{3}"; }
       }
 
       #endregion
-
-      string MakeTileImageUrl(GPoint pos, int zoom, string language)
-      {
-         // ['base-m','ophoto-m','turist-m','army2-m']
-         // http://m3.mapserver.mapy.cz/base-m/14-8802-5528
-
-         return string.Format(UrlFormat, GetServerNum(pos, 3) + 1, zoom, pos.X, pos.Y);
-      }
-
-      static readonly string UrlFormat = "http://m{0}.mapserver.mapy.cz/base-m/{1}-{2}-{3}";
    }
 }

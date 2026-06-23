@@ -40,33 +40,17 @@ namespace GMap.NET.MapProviders
          }
       }
 
-      GMapProvider[] overlays;
-      public override GMapProvider[] Overlays
-      {
-         get
-         {
-            if(overlays == null)
-            {
-               overlays = new GMapProvider[] { this };
-            }
-            return overlays;
-         }
-      }
-
       public override PureImage GetTileImage(GPoint pos, int zoom)
       {
-         string url = MakeTileImageUrl(pos, zoom, string.Empty);
-
+         string url = string.Format(TileUrlFormat, GetServerNum(pos, 3) + 1, zoom, pos.X, pos.Y);
          return GetTileImageUsingHttp(url);
       }
 
-      #endregion
-
-      string MakeTileImageUrl(GPoint pos, int zoom, string language)
+      protected override string TileUrlFormat
       {
-         return string.Format(UrlFormat, GetServerNum(pos, 3) + 1, zoom, pos.X, pos.Y);
+         get { return "http://otile{0}.mqcdn.com/tiles/1.0.0/osm/{1}/{2}/{3}.png"; }
       }
 
-      static readonly string UrlFormat = "http://otile{0}.mqcdn.com/tiles/1.0.0/osm/{1}/{2}/{3}.png";
+      #endregion
    }
 }

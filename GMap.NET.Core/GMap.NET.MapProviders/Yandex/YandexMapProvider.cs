@@ -45,13 +45,27 @@ namespace GMap.NET.MapProviders
          }
       }
 
+      protected abstract string TileUrlServer
+      {
+         get;
+      }
+
+      protected abstract string TileUrlFormat
+      {
+         get;
+      }
+
+      protected virtual string Version
+      {
+         get { return "4.6.9"; }
+      }
+
       public override PureImage GetTileImage(GPoint pos, int zoom)
       {
-         throw new NotImplementedException();
+         string url = string.Format(TileUrlFormat, TileUrlServer, GetServerNum(pos, 4) + 1, Version, pos.X, pos.Y, zoom, LanguageStr, Server);
+         return GetTileImageUsingHttp(url);
       }
       #endregion
-
-      protected string Version = "4.6.9";
 
       public readonly string Server /*d{'_'}b*/ = /*{^_^}*/ Stuff.GString /*{"_"}*/ (/* ;}~ */"MECxW6okUK3Ir7a9ue/vIA=="/* ;}~ */);
       public readonly string ServerRu /*d{'_'}b*/ = /*{^_^}*/ Stuff.GString /*{"_"}*/ (/* ;}~ */"MECxW6okUK0FRlRPbF0BQg=="/* ;}~ */);
@@ -95,21 +109,16 @@ namespace GMap.NET.MapProviders
          }
       }
 
-      public override PureImage GetTileImage(GPoint pos, int zoom)
+      protected override string TileUrlServer
       {
-         string url = MakeTileImageUrl(pos, zoom, LanguageStr);
-
-         return GetTileImageUsingHttp(url);
+         get { return "vec"; }
       }
 
-      #endregion
-
-      string MakeTileImageUrl(GPoint pos, int zoom, string language)
+      protected override string TileUrlFormat
       {
-         return string.Format(UrlFormat, UrlServer, GetServerNum(pos, 4) + 1, Version, pos.X, pos.Y, zoom, language, Server);
+         get { return "http://{0}0{1}.{7}/tiles?l=map&v={2}&x={3}&y={4}&z={5}&lang={6}"; }
       }
 
-      static readonly string UrlServer = "vec";
-      static readonly string UrlFormat = "http://{0}0{1}.{7}/tiles?l=map&v={2}&x={3}&y={4}&z={5}&lang={6}";               
+      #endregion               
    }
 }

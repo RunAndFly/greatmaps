@@ -67,20 +67,13 @@ namespace GMap.NET.MapProviders
 
       public override PureImage GetTileImage(GPoint pos, int zoom)
       {
-         string url = MakeTileImageUrl(pos, zoom);
-
+         // http://www.darb.ae/ArcGIS/rest/services/BaseMaps/Q2_2011_NAVTQ_Eng_V5/MapServer/tile/0/121/144
+         string url = string.Format(TileUrlFormat, zoom, pos.Y, pos.X);
          return GetTileImageUsingHttp(url);
       }
 
       #endregion
 
-      string MakeTileImageUrl(GPoint pos, int zoom)
-      {
-         // http://www.darb.ae/ArcGIS/rest/services/BaseMaps/Q2_2011_NAVTQ_Eng_V5/MapServer/tile/0/121/144
-
-         return string.Format(UrlFormat, zoom, pos.Y, pos.X);
-      }
-
-      static readonly string UrlFormat = "http://www.darb.ae/ArcGIS/rest/services/BaseMaps/Q2_2011_NAVTQ_Eng_V5/MapServer/tile/{0}/{1}/{2}";
+      static readonly string TileUrlFormat = "http://www.darb.ae/ArcGIS/rest/services/BaseMaps/Q2_2011_NAVTQ_Eng_V5/MapServer/tile/{0}/{1}/{2}";
    }
 }

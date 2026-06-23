@@ -48,32 +48,17 @@ namespace GMap.NET.MapProviders
          }
       }
 
-      GMapProvider[] overlays;
-      public override GMapProvider[] Overlays
-      {
-         get
-         {
-            if(overlays == null)
-            {
-               overlays = new GMapProvider[] { this };
-            }
-            return overlays;
-         }
-      }
-
       public override PureImage GetTileImage(GPoint pos, int zoom)
       {
-         string url = MakeTileImageUrl(pos, zoom);
+         string url = string.Format(TileUrlFormat, zoom, pos.X, pos.Y);
          return GetTileImageUsingHttp(url);
       }
 
-      #endregion
-
-      string MakeTileImageUrl(GPoint pos, int zoom)
+      protected override string TileUrlFormat
       {
-         return string.Format(UrlFormat, zoom, pos.X, pos.Y);
+         get { return "http://4umaps.eu/{0}/{1}/{2}.png"; }
       }
 
-      static readonly string UrlFormat = "http://4umaps.eu/{0}/{1}/{2}.png";
+      #endregion
    }
 }

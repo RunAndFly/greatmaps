@@ -19,8 +19,6 @@ namespace GMap.NET.MapProviders
          Instance = new YandexSatelliteMapProvider();
       }
 
-      public new string Version = "3.135.0";
-
       #region GMapProvider Members
 
       readonly Guid id = new Guid("2D4CE763-0F91-40B2-A511-13EF428237AD");
@@ -41,21 +39,21 @@ namespace GMap.NET.MapProviders
          }
       }
 
-      public override PureImage GetTileImage(GPoint pos, int zoom)
+      protected override string Version
       {
-         string url = MakeTileImageUrl(pos, zoom, LanguageStr);
-
-         return GetTileImageUsingHttp(url);
+         get { return "3.135.0"; }
       }
 
-      #endregion
-
-      string MakeTileImageUrl(GPoint pos, int zoom, string language)
+      protected override string TileUrlServer
       {
-         return string.Format(UrlFormat, UrlServer, GetServerNum(pos, 4) + 1, Version, pos.X, pos.Y, zoom, language, Server);
+         get { return "sat"; }
       }
 
-      static readonly string UrlServer = "sat";
-      static readonly string UrlFormat = "http://{0}0{1}.{7}/tiles?l=sat&v={2}&x={3}&y={4}&z={5}&lang={6}";             
+      protected override string TileUrlFormat
+      {
+         get { return "http://{0}0{1}.{7}/tiles?l=sat&v={2}&x={3}&y={4}&z={5}&lang={6}"; }
+      }
+
+      #endregion             
    }
 }
