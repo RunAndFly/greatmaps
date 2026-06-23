@@ -199,7 +199,8 @@ namespace Demo.WindowsForms
                {
                   using(DbCommand com = cn.CreateCommand())
                   {
-                     com.CommandText = "SELECT * FROM Cache WHERE Ip = '" + ip + "'";
+                     com.CommandText = "SELECT * FROM Cache WHERE Ip = @ip";
+                     com.Parameters.Add(new SQLiteParameter("@ip", ip));
 
                      using(DbDataReader rd = com.ExecuteReader())
                      {

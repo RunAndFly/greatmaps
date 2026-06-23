@@ -513,7 +513,7 @@ namespace GMap.NET.MapProviders
 
       CloudMadeMapProvider()
       {
-         Key = "5937c2bd907f4f4a92d8980a7c666ac0"; // demo key of CloudMade
+         Key = string.Empty; // supply your own CloudMade API key
          StyleID = 45363; // grab your style here http://maps.cloudmade.com/?styleId=45363
       }
 

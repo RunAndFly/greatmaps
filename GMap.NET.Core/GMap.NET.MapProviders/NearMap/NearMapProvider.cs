@@ -15,10 +15,6 @@ namespace GMap.NET.MapProviders
    {
       public NearMapProviderBase()
       {
-         // credentials doesn't work ;/
-         //Credential = new NetworkCredential("greatmaps", "greatmaps");
-         
-         //try ForceBasicHttpAuthentication(...);
       }     
 
       #region GMapProvider Members
