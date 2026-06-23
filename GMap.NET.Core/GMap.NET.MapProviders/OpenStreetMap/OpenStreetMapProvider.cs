@@ -47,17 +47,29 @@ namespace GMap.NET.MapProviders
          }
       }
 
+      GMapProvider[] overlays;
       public override GMapProvider[] Overlays
       {
          get
          {
-            throw new NotImplementedException();
+            if(overlays == null)
+            {
+               overlays = new GMapProvider[] { this };
+            }
+            return overlays;
          }
+      }
+
+      protected virtual string TileUrlFormat
+      {
+         get { return null; }
       }
 
       public override PureImage GetTileImage(GPoint pos, int zoom)
       {
-         throw new NotImplementedException();
+         char letter = ServerLetters[GetServerNum(pos, 3)];
+         string url = string.Format(TileUrlFormat, letter, zoom, pos.X, pos.Y);
+         return GetTileImageUsingHttp(url);
       }
 
       #endregion
@@ -514,34 +526,11 @@ namespace GMap.NET.MapProviders
          }
       }
 
-      GMapProvider[] overlays;
-      public override GMapProvider[] Overlays
+      protected override string TileUrlFormat
       {
-         get
-         {
-            if(overlays == null)
-            {
-               overlays = new GMapProvider[] { this };
-            }
-            return overlays;
-         }
-      }
-
-      public override PureImage GetTileImage(GPoint pos, int zoom)
-      {
-         string url = MakeTileImageUrl(pos, zoom, string.Empty);
-
-         return GetTileImageUsingHttp(url);
+         get { return "http://{0}.tile.openstreetmap.org/{1}/{2}/{3}.png"; }
       }
 
       #endregion
-
-      string MakeTileImageUrl(GPoint pos, int zoom, string language)
-      {
-         char letter = ServerLetters[GetServerNum(pos, 3)];
-         return string.Format(UrlFormat, letter, zoom, pos.X, pos.Y);
-      }
-
-      static readonly string UrlFormat = "http://{0}.tile.openstreetmap.org/{1}/{2}/{3}.png";
    }
 }

@@ -39,27 +39,23 @@ namespace GMap.NET.MapProviders
          }
       }
 
-      public override PureImage GetTileImage(GPoint pos, int zoom)
+      // http://dc1.maps.lt/cache/mapslt_25d_vkkp/map/_alllayers/L01/R00007194/C0000a481.png
+      protected override string TileUrlFormat
       {
-         string url = MakeTileImageUrl(pos, zoom, LanguageStr);
-
-         return GetTileImageUsingHttp(url);
+         get { return "http://dc1.maps.lt/cache/mapslt_25d_vkkp/map/_alllayers/L{0:00}/R{1:x8}/C{2:x8}.png"; }
       }
 
-      #endregion
-
-      string MakeTileImageUrl(GPoint pos, int zoom, string language)
+      public override PureImage GetTileImage(GPoint pos, int zoom)
       {
-         // http://dc1.maps.lt/cache/mapslt_25d_vkkp/map/_alllayers/L01/R00007194/C0000a481.png
          int z = zoom;
          if(zoom >= 10)
          {
             z -= 10;
          }
-
-         return string.Format(UrlFormat, z, pos.Y, pos.X);
+         string url = string.Format(TileUrlFormat, z, pos.Y, pos.X);
+         return GetTileImageUsingHttp(url);
       }
 
-      static readonly string UrlFormat = "http://dc1.maps.lt/cache/mapslt_25d_vkkp/map/_alllayers/L{0:00}/R{1:x8}/C{2:x8}.png";
+      #endregion
    }
 }

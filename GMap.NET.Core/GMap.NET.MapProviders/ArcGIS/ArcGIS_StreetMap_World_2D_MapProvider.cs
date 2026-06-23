@@ -11,6 +11,11 @@ namespace GMap.NET.MapProviders
          Copyright = string.Format("©{0} ESRI - Map data ©{0} ArcGIS", DateTime.Today.Year);
       }
 
+      protected abstract string TileUrlFormat
+      {
+         get;
+      }
+
       #region GMapProvider Members
       public override Guid Id
       {
@@ -51,7 +56,13 @@ namespace GMap.NET.MapProviders
 
       public override PureImage GetTileImage(GPoint pos, int zoom)
       {
-         throw new NotImplementedException();
+         string url = MakeTileImageUrl(pos, zoom);
+         return GetTileImageUsingHttp(url);
+      }
+
+      protected virtual string MakeTileImageUrl(GPoint pos, int zoom)
+      {
+         return string.Format(TileUrlFormat, zoom, pos.Y, pos.X);
       }
       #endregion
    }
@@ -62,6 +73,11 @@ namespace GMap.NET.MapProviders
       {
          MaxZoom = null;
          Copyright = string.Format("©{0} ESRI - Map data ©{0} ArcGIS", DateTime.Today.Year);
+      }
+
+      protected abstract string TileUrlFormat
+      {
+         get;
       }
 
       #region GMapProvider Members
@@ -104,7 +120,13 @@ namespace GMap.NET.MapProviders
 
       public override PureImage GetTileImage(GPoint pos, int zoom)
       {
-         throw new NotImplementedException();
+         string url = MakeTileImageUrl(pos, zoom);
+         return GetTileImageUsingHttp(url);
+      }
+
+      protected virtual string MakeTileImageUrl(GPoint pos, int zoom)
+      {
+         return string.Format(TileUrlFormat, zoom, pos.Y, pos.X);
       }
       #endregion
    }
@@ -145,22 +167,12 @@ namespace GMap.NET.MapProviders
          }
       }
 
-      public override PureImage GetTileImage(GPoint pos, int zoom)
+      // http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_StreetMap_World_2D/MapServer/tile/0/0/0.jpg
+      protected override string TileUrlFormat
       {
-         string url = MakeTileImageUrl(pos, zoom, LanguageStr);
-
-         return GetTileImageUsingHttp(url);
+         get { return "http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_StreetMap_World_2D/MapServer/tile/{0}/{1}/{2}"; }
       }
 
       #endregion
-
-      string MakeTileImageUrl(GPoint pos, int zoom, string language)
-      {
-         // http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_StreetMap_World_2D/MapServer/tile/0/0/0.jpg
-
-         return string.Format(UrlFormat, zoom, pos.Y, pos.X);
-      }
-
-      static readonly string UrlFormat = "http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_StreetMap_World_2D/MapServer/tile/{0}/{1}/{2}";
    }
 }
