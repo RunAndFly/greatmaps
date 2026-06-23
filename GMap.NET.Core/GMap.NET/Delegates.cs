@@ -17,4 +17,6 @@ namespace GMap.NET
    public delegate void MapTypeChanged(GMapProvider type);
 
    public delegate void EmptyTileError(int zoom, GPoint pos);
+
+   public delegate void TileLoadError(Exception exception);
 }

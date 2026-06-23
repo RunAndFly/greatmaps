@@ -1001,10 +1001,6 @@ namespace GMap.NET.WindowsForms
 #endif
                 }
             }
-            catch (Exception)
-            {
-                throw;
-            }
             finally
             {
                 if (!r)

@@ -79,6 +79,7 @@ namespace GMap.NET.Internals
                catch(Exception ex)
                {
                    Debug.WriteLine("RemoveMemoryOverload: " + ex);
+                   Trace.TraceError("RemoveMemoryOverload: " + ex);
                }
             }
             else

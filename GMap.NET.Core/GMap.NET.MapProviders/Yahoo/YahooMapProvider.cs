@@ -224,6 +224,7 @@ namespace GMap.NET.MapProviders
           {
               status = GeoCoderStatusCode.ExceptionInCode;
               Debug.WriteLine("GetLatLngFromGeocoderUrl: " + ex);
+              Trace.TraceError("GetLatLngFromGeocoderUrl: " + ex);
           }
 
           return status;
@@ -347,6 +348,7 @@ namespace GMap.NET.MapProviders
           {
               status = GeoCoderStatusCode.ExceptionInCode;
               Debug.WriteLine("GetPlacemarkFromReverseGeocoderUrl: " + ex);
+              Trace.TraceError("GetPlacemarkFromReverseGeocoderUrl: " + ex);
           }
 
           return status;

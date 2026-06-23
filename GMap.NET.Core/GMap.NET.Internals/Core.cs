@@ -351,6 +351,11 @@ namespace GMap.NET.Internals
         public event EmptyTileError OnEmptyTileError;
 
         /// <summary>
+        /// occurs when a tile load task encounters an exception
+        /// </summary>
+        public event TileLoadError OnTileLoadError;
+
+        /// <summary>
         /// occurs on map drag
         /// </summary>
         public event MapDrag OnMapDrag;
@@ -1053,6 +1058,12 @@ namespace GMap.NET.Internals
             catch (Exception ex)
             {
                 Debug.WriteLine(ctid + " - ProcessLoadTask: " + ex.ToString());
+                Trace.TraceError(ctid + " - ProcessLoadTask: " + ex.ToString());
+
+                if (task.Core.OnTileLoadError != null)
+                {
+                    task.Core.OnTileLoadError(ex);
+                }
             }
             finally
             {

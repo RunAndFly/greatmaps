@@ -198,6 +198,7 @@ namespace GMap.NET.MapProviders
                 catch (Exception ex)
                 {
                     Debug.WriteLine("TryCorrectGoogleVersions failed: " + ex.ToString());
+                    Trace.TraceError("TryCorrectGoogleVersions failed: " + ex);
                 }
             }
         }
@@ -451,6 +452,7 @@ namespace GMap.NET.MapProviders
             {
                 points = null;
                 Debug.WriteLine("GetRoutePoints: " + ex);
+                Trace.TraceError("GetRoutePoints: " + ex);
             }
             return points;
         }
@@ -745,6 +747,7 @@ namespace GMap.NET.MapProviders
             {
                 status = GeoCoderStatusCode.ExceptionInCode;
                 Debug.WriteLine("GetLatLngFromGeocoderUrl: " + ex);
+                Trace.TraceError("GetLatLngFromGeocoderUrl: " + ex);
             }
 
             return status;
@@ -1355,6 +1358,7 @@ namespace GMap.NET.MapProviders
                 status = GeoCoderStatusCode.ExceptionInCode;
                 placemarkList = null;
                 Debug.WriteLine("GetPlacemarkReverseGeocoderUrl: " + ex.ToString());
+                Trace.TraceError("GetPlacemarkReverseGeocoderUrl: " + ex);
             }
 
             return status;
@@ -2017,6 +2021,7 @@ namespace GMap.NET.MapProviders
                 direction = null;
                 ret = DirectionsStatusCode.ExceptionInCode;
                 Debug.WriteLine("GetDirectionsUrl: " + ex);
+                Trace.TraceError("GetDirectionsUrl: " + ex);
             }
             return ret;
         }

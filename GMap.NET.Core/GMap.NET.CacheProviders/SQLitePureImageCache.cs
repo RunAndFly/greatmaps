@@ -316,6 +316,7 @@ namespace GMap.NET.CacheProviders
                         Console.WriteLine("CreateEmptyDB: " + exx.ToString());
 #endif
                         Debug.WriteLine("CreateEmptyDB: " + exx.ToString());
+                        Trace.TraceError("CreateEmptyDB: " + exx);
 
                         tr.Rollback();
                         ret = false;
@@ -331,6 +332,7 @@ namespace GMap.NET.CacheProviders
             Console.WriteLine("CreateEmptyDB: " + ex.ToString());
 #endif
             Debug.WriteLine("CreateEmptyDB: " + ex.ToString());
+            Trace.TraceError("CreateEmptyDB: " + ex);
             ret = false;
          }
          return ret;
@@ -371,6 +373,7 @@ namespace GMap.NET.CacheProviders
                         Console.WriteLine("PreAllocateDB: " + exx.ToString());
 #endif
                         Debug.WriteLine("PreAllocateDB: " + exx.ToString());
+                        Trace.TraceError("PreAllocateDB: " + exx);
 
                         tr.Rollback();
                         ret = false;
@@ -386,6 +389,7 @@ namespace GMap.NET.CacheProviders
             Console.WriteLine("PreAllocateDB: " + ex.ToString());
 #endif
             Debug.WriteLine("PreAllocateDB: " + ex.ToString());
+            Trace.TraceError("PreAllocateDB: " + ex);
             ret = false;
          }
          return ret;
@@ -459,6 +463,7 @@ namespace GMap.NET.CacheProviders
                            Console.WriteLine("AlterDBAddTimeColumn: " + exx.ToString());
 #endif
                            Debug.WriteLine("AlterDBAddTimeColumn: " + exx.ToString());
+                           Trace.TraceError("AlterDBAddTimeColumn: " + exx);
 
                            tr.Rollback();
                            ret = false;
@@ -479,6 +484,7 @@ namespace GMap.NET.CacheProviders
             Console.WriteLine("AlterDBAddTimeColumn: " + ex.ToString());
 #endif
             Debug.WriteLine("AlterDBAddTimeColumn: " + ex.ToString());
+            Trace.TraceError("AlterDBAddTimeColumn: " + ex);
             ret = false;
          }
          return ret;
@@ -511,6 +517,7 @@ namespace GMap.NET.CacheProviders
          catch(Exception ex)
          {
             Debug.WriteLine("VacuumDb: " + ex.ToString());
+            Trace.TraceError("VacuumDb: " + ex);
             ret = false;
          }
          return ret;
@@ -596,6 +603,7 @@ namespace GMap.NET.CacheProviders
                               catch(Exception exx)
                               {
                                  Debug.WriteLine("ExportMapDataToDB: " + exx.ToString());
+                                 Trace.TraceError("ExportMapDataToDB: " + exx);
                                  tr.Rollback();
                                  ret = false;
                               }
@@ -614,6 +622,7 @@ namespace GMap.NET.CacheProviders
          catch(Exception ex)
          {
             Debug.WriteLine("ExportMapDataToDB: " + ex.ToString());
+            Trace.TraceError("ExportMapDataToDB: " + ex);
             ret = false;
          }
          return ret;
@@ -722,6 +731,7 @@ namespace GMap.NET.CacheProviders
                            Console.WriteLine("PutImageToCache: " + ex.ToString());
 #endif
                            Debug.WriteLine("PutImageToCache: " + ex.ToString());
+                           Trace.TraceError("PutImageToCache: " + ex);
 
                            tr.Rollback();
                            ret = false;
@@ -742,6 +752,7 @@ namespace GMap.NET.CacheProviders
                Console.WriteLine("PutImageToCache: " + ex.ToString());
 #endif
                Debug.WriteLine("PutImageToCache: " + ex.ToString());
+               Trace.TraceError("PutImageToCache: " + ex);
                ret = false;
             }
          }
@@ -810,6 +821,7 @@ namespace GMap.NET.CacheProviders
             Console.WriteLine("GetImageFromCache: " + ex.ToString());
 #endif
             Debug.WriteLine("GetImageFromCache: " + ex.ToString());
+            Trace.TraceError("GetImageFromCache: " + ex);
             ret = null;
          }
 
@@ -845,6 +857,7 @@ namespace GMap.NET.CacheProviders
             Console.WriteLine("DeleteOlderThan: " + ex);
 #endif
             Debug.WriteLine("DeleteOlderThan: " + ex);
+            Trace.TraceError("DeleteOlderThan: " + ex);
          }
 
          return affectedRows;

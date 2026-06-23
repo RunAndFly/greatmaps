@@ -278,6 +278,7 @@ namespace GMap.NET.MapProviders
             catch(Exception ex)
             {
                Debug.WriteLine("TryCorrectBingVersions failed: " + ex);
+               Trace.TraceError("TryCorrectBingVersions failed: " + ex);
             }
          }
       }
@@ -364,6 +365,7 @@ namespace GMap.NET.MapProviders
             catch(Exception ex)
             {
                Debug.WriteLine("GetTileUrl: Error getting Bing Maps tile URL - " + ex);
+               Trace.TraceError("GetTileUrl: Error getting Bing Maps tile URL - " + ex);
             }
          }
          return ret;
@@ -509,6 +511,7 @@ namespace GMap.NET.MapProviders
          {
             points = null;
             Debug.WriteLine("GetRoutePoints: " + ex);
+            Trace.TraceError("GetRoutePoints: " + ex);
          }
          return points;
       }
@@ -686,6 +689,7 @@ namespace GMap.NET.MapProviders
          {
             status = GeoCoderStatusCode.ExceptionInCode;
             Debug.WriteLine("GetLatLngFromGeocoderUrl: " + ex);
+            Trace.TraceError("GetLatLngFromGeocoderUrl: " + ex);
          }
 
          return status;

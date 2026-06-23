@@ -203,6 +203,7 @@ namespace GMap.NET
               catch (Exception ex)
               {
                   Debug.WriteLine("GMaps, try set TileImageProxy failed: " + ex.Message);
+                  Trace.TraceError("GMaps, try set TileImageProxy failed: " + ex);
               }
           }
       }
@@ -528,6 +529,7 @@ namespace GMap.NET
             catch(Exception ex)
             {
                Debug.WriteLine("CacheEngineLoop: " + ex.ToString());
+               Trace.TraceError("CacheEngineLoop: " + ex);
             }
          }
          Debug.WriteLine("CacheEngine: stop");
@@ -689,6 +691,7 @@ namespace GMap.NET
          catch(Exception ex)
          {
             Debug.WriteLine("ExportGPX: " + ex.ToString());
+            Trace.TraceError("ExportGPX: " + ex);
             return false;
          }
          return true;
@@ -810,6 +813,7 @@ namespace GMap.NET
             result = ex;
             ret = null;
             Debug.WriteLine("GetImageFrom: " + ex.ToString());
+            Trace.TraceError("GetImageFrom: " + ex);
          }
 
          return ret;

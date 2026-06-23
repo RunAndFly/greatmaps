@@ -247,6 +247,7 @@ namespace GMap.NET.Internals
          catch(Exception ex)
          {
             Debug.WriteLine("SaveContent: " + ex);
+            Trace.TraceError("SaveContent: " + ex);
          }
       }
 
@@ -281,6 +282,7 @@ namespace GMap.NET.Internals
          {
             ret = null;
             Debug.WriteLine("GetContent: " + ex);
+            Trace.TraceError("GetContent: " + ex);
          }
 
          return ret;

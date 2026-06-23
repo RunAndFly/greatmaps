@@ -96,11 +96,12 @@ namespace GMap.NET.CacheProviders
                      {
                         File.Delete(gtileCache + "Data.sdf");
                      }
-                     catch
+                     catch(Exception deleteEx)
                      {
+                        Trace.TraceError("MsSQLCEPureImageCache, failed to delete corrupt db: " + deleteEx);
                      }
 
-                     throw ex;
+                     throw;
                   }
                }
 
@@ -131,6 +132,7 @@ namespace GMap.NET.CacheProviders
             {
                Initialized = false;
                Debug.WriteLine(ex.Message);
+               Trace.TraceError("MsSQLCEPureImageCache, Initialize: " + ex);
             }
    #endregion
          }
@@ -195,6 +197,7 @@ namespace GMap.NET.CacheProviders
                catch(Exception ex)
                {
                   Debug.WriteLine(ex.ToString());
+                  Trace.TraceError("MsSQLCEPureImageCache, PutImageToCache: " + ex);
                   ret = false;
                   Dispose();
                }
@@ -237,6 +240,7 @@ namespace GMap.NET.CacheProviders
                catch(Exception ex)
                {
                   Debug.WriteLine(ex.ToString());
+                  Trace.TraceError("MsSQLCEPureImageCache, GetImageFromCache: " + ex);
                   ret = null;
                   Dispose();
                }
