@@ -80,6 +80,7 @@ namespace GMap.NET.WindowsForms
          {
             ret = null;
             Debug.WriteLine("FromStream: " + ex.ToString());
+            Trace.TraceError("FromStream: " + ex);
          }
 
          return ret;

@@ -125,6 +125,7 @@ namespace GMap.NET.CacheProviders
                {
                   this.initialized = false;
                   Debug.WriteLine(ex.Message);
+                  Trace.TraceError("MSSQLPureImageCache, Initialize: " + ex);
                }
                #endregion
             }
@@ -190,6 +191,7 @@ namespace GMap.NET.CacheProviders
                catch(Exception ex)
                {
                   Debug.WriteLine(ex.ToString());
+                  Trace.TraceError("MSSQLPureImageCache, PutImageToCache: " + ex);
                   ret = false;
                   Dispose();
                }
@@ -232,6 +234,7 @@ namespace GMap.NET.CacheProviders
                catch(Exception ex)
                {
                   Debug.WriteLine(ex.ToString());
+                  Trace.TraceError("MSSQLPureImageCache, GetImageFromCache: " + ex);
                   ret = null;
                   Dispose();
                }

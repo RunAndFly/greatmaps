@@ -84,6 +84,7 @@ namespace GMap.NET.Internals
                     catch (Exception ex)
                     {
                         Debug.WriteLine("TileHttpHost: " + ex);
+                        Trace.TraceError("TileHttpHost: " + ex);
                     }
                 }
 
@@ -150,6 +151,7 @@ namespace GMap.NET.Internals
           catch (Exception ex)
           {
               Debug.WriteLine("TileHttpHost, ProcessRequest: " + ex);
+              Trace.TraceError("TileHttpHost, ProcessRequest: " + ex);
           }
           //Debug.WriteLine("disconnected");
         }
