@@ -1,1 +1,0 @@
-/home/ubuntu/repos/greatmaps/GMap.NET.Core/obj/Release/GMap.NET.Properties.Resources.resources
