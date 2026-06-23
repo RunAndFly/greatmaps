@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <NoWarn>CS0618;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;CS0659;CS0661</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.6.0" />
+    <PackageReference Include="xunit" Version="2.4.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.4.5">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector" Version="6.0.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Include only the testable data types and math modules from the core library -->
+  <ItemGroup>
+    <Compile Include="../GMap.NET.Core/GMap.NET/GPoint.cs" Link="SourceUnderTest/GPoint.cs" />
+    <Compile Include="../GMap.NET.Core/GMap.NET/GSize.cs" Link="SourceUnderTest/GSize.cs" />
+    <Compile Include="../GMap.NET.Core/GMap.NET/GRect.cs" Link="SourceUnderTest/GRect.cs" />
+    <Compile Include="../GMap.NET.Core/GMap.NET/PointLatLng.cs" Link="SourceUnderTest/PointLatLng.cs" />
+    <Compile Include="../GMap.NET.Core/GMap.NET/SizeLatLng.cs" Link="SourceUnderTest/SizeLatLng.cs" />
+    <Compile Include="../GMap.NET.Core/GMap.NET/RectLatLng.cs" Link="SourceUnderTest/RectLatLng.cs" />
+    <Compile Include="../GMap.NET.Core/GMap.NET/PureProjection.cs" Link="SourceUnderTest/PureProjection.cs" />
+    <Compile Include="../GMap.NET.Core/GMap.NET.Projections/MercatorProjection.cs" Link="SourceUnderTest/MercatorProjection.cs" />
+    <Compile Include="../GMap.NET.Core/GMap.NET.Projections/PlateCarreeProjection.cs" Link="SourceUnderTest/PlateCarreeProjection.cs" />
+  </ItemGroup>
+
+</Project>
